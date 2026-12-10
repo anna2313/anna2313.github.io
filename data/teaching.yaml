@@ -1,0 +1,18 @@
+# Teaching page. Each block below becomes one section on the page.
+#
+#   color     pink or white
+#   sessions  optional list of sessions / handouts. The list is hidden while empty.
+#             Put PDFs in static/handouts/... and point "file" at them,
+#             or use "url" for a link elsewhere.
+
+- title: EGMO
+  subtitle: European Girls’ Mathematical Olympiad
+  color: pink
+  text: "I competed at EGMO as a student, and now I am the Hungarian leader with Velich Nóra :)"
+  sessions_title: Sessions and handouts
+  sessions: []
+  # Example (remove the [] above and the # signs below):
+  # sessions:
+  #   - title: Invariants and monovariants
+  #     meta: 2026 · Combinatorics
+  #     file: handouts/egmo/invariants.pdf

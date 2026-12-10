@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</section>
+{{ with .RegularPages.ByDate.Reverse }}
+<section class="wrap posts">
+  {{ range . }}
+  <a class="post-card" href="{{ .RelPermalink }}">
+    {{ if not .Date.IsZero }}<span class="eyebrow">{{ .Date.Format "2 January 2006" }}</span>{{ end }}
+    <span class="post-card-title">{{ .Title }}</span>
+    {{ with .Params.summary }}<span>{{ . }}</span>{{ end }}
+  </a>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

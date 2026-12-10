@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {{- $section := .Section -}}
+      {{- $is404 := eq .Kind "404" -}}
+      {{- range site.Menus.main }}
+      {{- $target := strings.Trim .PageRef "/" }}
+      <a href="{{ .URL }}"{{ if and (not $is404) (eq $section $target) }} class="is-current" aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</header>

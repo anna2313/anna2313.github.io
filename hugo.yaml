@@ -1,0 +1,60 @@
+# Site settings. Most things you will want to change are under "params".
+
+baseURL: https://anna2313.github.io/
+title: Anna Győrffy-Kerekes
+languageCode: en
+enableRobotsTXT: true
+disableKinds: [taxonomy, term]
+
+params:
+  # Shown in search results and link previews.
+  description: >-
+    Anna Győrffy-Kerekes is a PhD student in Computer Science at ETH Zürich and
+    the Max Planck Institute for Intelligent Systems, working on optimization
+    for deep learning and the foundations of machine learning.
+  email: akerekes@ethz.ch
+
+  # Your name as it appears on papers. Any author matching one of these
+  # is shown in bold in the publication list.
+  myNames:
+    - Anna Győrffy-Kerekes
+    - Anna Kerekes
+
+  # Buttons on the home page, after "Email me".
+  links:
+    - name: Google Scholar
+      url: https://scholar.google.com/citations?user=JI1kuu0AAAAJ
+    - name: GitHub
+      url: https://github.com/anna2313
+    - name: LinkedIn
+      url: https://www.linkedin.com/in/anna-kerekes13/
+
+  # The CV button appears once this file exists inside the "static" folder.
+  cv: uploads/cv.pdf
+
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 10
+    - name: Research
+      pageRef: /research
+      weight: 20
+    - name: Teaching
+      pageRef: /teaching
+      weight: 30
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true # allows small bits of HTML, such as <mark>, in Markdown
+    extensions:
+      passthrough: # keeps LaTeX intact so KaTeX can render it
+        enable: true
+        delimiters:
+          block:
+            - ['\[', '\]']
+            - ['$$', '$$']
+          inline:
+            - ['\(', '\)']
+            - ['$', '$']

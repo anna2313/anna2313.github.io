@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="wrap hero">
+  <div class="hero-text">
+    {{ with .Params.eyebrow }}<div class="eyebrow">{{ . }}</div>{{ end }}
+    <h1 class="display">{{ .Params.greeting | default site.Title }}</h1>
+    <div class="intro">
+      {{ .Content }}
+    </div>
+    {{ with .Params.desk }}
+    <div class="desk">
+      <div class="hand hand-lg">{{ $.Params.desk_label }}</div>
+      <div>{{ delimit . " · " }}</div>
+    </div>
+    {{ end }}
+    <div class="buttons">
+      {{ with site.Params.email }}<a class="btn btn-primary" href="mailto:{{ . }}">Email me</a>{{ end }}
+      {{ range site.Params.links }}
+      <a class="btn" href="{{ .url }}" rel="me noopener">{{ .name }}</a>
+      {{ end }}
+      {{ with site.Params.cv }}{{ if fileExists (printf "static/%s" .) }}
+      <a class="btn" href="{{ . | relURL }}">CV</a>
+      {{ end }}{{ end }}
+    </div>
+  </div>
+  {{ with resources.Get "images/portrait.jpg" }}
+  {{ $photo := .Fill "840x840 Center q85" }}
+  <figure class="polaroid">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="{{ $photo.RelPermalink }}" width="420" height="420" alt="Portrait of Anna by the sea">
+    {{ with $.Params.photo_caption }}<figcaption class="hand hand-lg">{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,79 @@
+# Publications, shown on the Research page in this order (newest first).
+#
+# To add a paper, copy one block and change it.
+#   authors  in published order; put * after a name for shared first authorship
+#   note     optional short handwritten remark next to the venue
+#   url      where the title links to
+
+- year: 2026
+  title: "Forecasting Microbial Dynamics: Evaluation Protocol and Prior-Spectrum Benchmark"
+  authors:
+    - Fedor Sergeev*
+    - Anna Győrffy-Kerekes*
+    - Tristan Gollmart*
+    - Vincent Fortuin
+    - Andre Kahles
+    - Gunnar Rätsch
+  venue: NeurIPS 2026
+  note: accepted!
+  url: https://neurips.cc/virtual/2026/loc/sydney/poster/139668
+
+- year: 2026
+  title: Long Run Non-Transitivity of Win Ratio and How to Rule It Out
+  authors:
+    - Olga V. Demler*
+    - Anna Győrffy-Kerekes*
+  venue: Statistics in Medicine
+  url: https://doi.org/10.1002/sim.70581
+
+- year: 2026
+  title: Local Discrimination of Binary Classifiers via Localized AUC Functional
+  authors:
+    - Wenye Ren*
+    - Anna Győrffy-Kerekes*
+    - Tancredi Dorsi
+    - Olga Demler
+  venue: Preprint
+  url: https://arxiv.org/abs/2610.31216
+
+- year: 2024
+  title: "Position: Understanding LLMs Requires More Than Statistical Generalization"
+  authors:
+    - Patrik Reizinger*
+    - Szilvia Ujváry*
+    - Anna Mészáros*
+    - Anna Kerekes*
+    - Wieland Brendel
+    - Ferenc Huszár
+  venue: ICML 2024
+  url: https://arxiv.org/abs/2405.01964
+
+- year: 2023
+  title: Expressiveness Remarks for Denoising Diffusion Models and Samplers
+  authors:
+    - Francisco Vargas
+    - Teodora Reu
+    - Anna Kerekes
+    - Michael M. Bronstein
+  venue: Symposium on Advances in Approximate Bayesian Inference 2023
+  url: https://arxiv.org/abs/2305.09605
+
+- year: 2022
+  title: Rethinking Sharpness-Aware Minimization as Variational Inference
+  authors:
+    - Szilvia Ujváry*
+    - Zsigmond Telek*
+    - Anna Kerekes*
+    - Anna Mészáros*
+    - Ferenc Huszár
+  venue: OPT workshop at NeurIPS 2022
+  url: https://arxiv.org/abs/2210.10452
+
+- year: 2021
+  title: "Depth Without the Magic: Inductive Bias of Natural Gradient Descent"
+  authors:
+    - Anna Kerekes*
+    - Anna Mészáros*
+    - Ferenc Huszár
+  venue: Presented at the Isaac Newton Institute
+  url: https://arxiv.org/abs/2111.11542

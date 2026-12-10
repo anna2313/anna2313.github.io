@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</section>
+
+{{ range site.Data.teaching }}
+<section class="wrap teach">
+  <div class="teach-card{{ if eq .color "pink" }} is-pink{{ end }}">
+    <div class="heading-row">
+      <h2>{{ .title }}</h2>
+      {{ with .subtitle }}<span class="hand hand-md">{{ . }}</span>{{ end }}
+    </div>
+    {{ with .text }}<p>{{ . }}</p>{{ end }}
+  </div>
+  {{ if .sessions }}
+  <div class="sessions">
+    <h3>{{ .sessions_title | default "Sessions and handouts" }}</h3>
+    {{ range .sessions }}
+    <div class="session">
+      <div class="session-text">
+        <div class="session-title">{{ .title }}</div>
+        {{ with .meta }}<div class="session-meta">{{ . }}</div>{{ end }}
+      </div>
+      {{ if .file }}<a class="btn" href="{{ .file | relURL }}">Handout (PDF)</a>
+      {{ else if .url }}<a class="btn" href="{{ .url }}">Open</a>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

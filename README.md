@@ -1,38 +1,86 @@
-# [Creator's Blog: Hugo Theme](https://github.com/HugoBlox/theme-blog)
+# anna2313.github.io
 
-[![Screenshot](./.github/preview.png)](https://hugoblox.com/templates/)
+Personal website of Anna Győrffy-Kerekes, built with [Hugo](https://gohugo.io/) and published to GitHub Pages on every push to `main`.
 
-The **Creator's Blog** Hugo Theme empowers you to easily create your own _personal blog_ or _build a business around your content_.
+The design lives in `layouts/` and `assets/css/main.css`. Everything you normally edit is in `content/`, `data/` and `hugo.yaml`.
 
-️**Trusted by 250,000+ researchers, educators, and students.** Highly customizable via the integrated **no-code, block-based website builder**, making every site truly personalized ⭐⭐⭐⭐⭐
+## Everyday edits
 
-[![Get Started](https://img.shields.io/badge/-Get%20started-ff4655?style=for-the-badge)](https://hugoblox.com/templates/)
-[![Discord](https://img.shields.io/discord/722225264733716590?style=for-the-badge)](https://discord.com/channels/722225264733716590/742892432458252370/742895548159492138)  
-[![Twitter Follow](https://img.shields.io/twitter/follow/GetResearchDev?label=Follow%20on%20Twitter)](https://twitter.com/GetResearchDev)
+| I want to… | Edit this |
+|---|---|
+| Change the intro text on the home page | `content/_index.md` |
+| Change the "on my desk right now" items | `desk:` list at the top of `content/_index.md` |
+| Change email or the Scholar / GitHub / LinkedIn links | `params:` in `hugo.yaml` |
+| Add the CV button | Save your CV as `static/uploads/cv.pdf` (the button appears by itself) |
+| Add or edit a publication | `data/publications.yaml` |
+| Change the research summary | `content/research/_index.md` |
+| Write a new post | New folder in `content/research/` (see below) |
+| Change the EGMO text or add handouts | `data/teaching.yaml` (PDFs go in `static/handouts/`) |
+| Change the photo | Replace `assets/images/portrait.jpg` (square works best) |
+| Change colours or fonts | The `:root` block at the top of `assets/css/main.css` |
 
-Easily write technical content with plain text Markdown, LaTeX math, diagrams, RMarkdown, or Jupyter, and import publications from BibTeX.
+### Adding a publication
 
-[Check out the latest demo](https://hugo-blog-theme.netlify.app/) of what you'll get in less than 10 minutes, or [view the showcase](https://hugoblox.com/creators/).
+Copy a block in `data/publications.yaml` and change it. Put `*` after a name for shared first authorship; your own name is shown in bold automatically.
 
-The integrated [**Hugo Blox**](https://hugoblox.com) website builder and CMS makes it easy to create a beautiful website for free. Edit your site in the CMS (or your favorite editor), generate it with [Hugo](https://github.com/gohugoio/hugo), and deploy with GitHub or Netlify. Customize anything on your site with widgets, light/dark themes, and language packs.
+```yaml
+- year: 2027
+  title: My New Paper
+  authors:
+    - First Author*
+    - Anna Győrffy-Kerekes*
+    - Last Author
+  venue: Some Conference 2027
+  note: accepted!        # optional handwritten remark
+  url: https://arxiv.org/abs/0000.00000
+```
 
-- 👉 [**Get Started**](https://hugoblox.com/templates/)
-- 📚 [View the **documentation**](https://docs.hugoblox.com/)
-- 💬 [Chat with the **Hugo Blox Builder community**](https://discord.gg/z8wNYzb) or [**Hugo community**](https://discourse.gohugo.io)
-- ⬇️ **Automatically import citations from BibTeX** with the [Hugo Academic CLI](https://github.com/GetRD/academic-file-converter)
-- 🐦 Share your new site with the community: [@GetResearchDev](https://twitter.com/GetResearchDev) [@GeorgeCushen](https://twitter.com/GeorgeCushen) [#MadeWithHugoBlox](https://twitter.com/search?q=%23MadeWithHugoBlox&src=typed_query)
-- 🗳 [Take the survey and help us improve #OpenSource](https://forms.gle/NioD9VhUg7PNmdCAA)
-- 🚀 [Contribute improvements](https://github.com/HugoBlox/hugo-blox-builder/blob/main/CONTRIBUTING.md) or [suggest improvements](https://github.com/HugoBlox/hugo-blox-builder/issues)
-- ⬆️ **Updating?** View the [Update Guide](https://docs.hugoblox.com/) and [Release Notes](https://github.com/HugoBlox/hugo-blox-builder/releases)
+### Writing a post
 
-## We ask you, humbly, to support this open source movement
+Create `content/research/my-post-name/index.md`:
 
-Today we ask you to defend the open source independence of the Hugo Blox Builder and themes 🐧
+```markdown
+---
+title: My Post Title
+date: 2027-01-15
+summary: One or two sentences shown on the Research page.
+math: true
+---
 
-We're an open source movement that depends on your support to stay online and thriving, but 99.9% of our creators don't give; they simply look the other way.
+Text in Markdown. Inline maths like $x^2$ and display maths:
 
-### [❤️ Click here to become a GitHub Sponsor, unlocking awesome perks such as _exclusive academic templates and widgets_](https://hugoblox.com/sponsors/)
+$$
+\nabla_\theta L = F^{-1} g
+$$
+```
 
-## Demo credits
+- `math: true` loads KaTeX on that page. Leave it out if the post has no maths.
+- An image named `featured.png` (or `.jpg`) in the same folder is shown at the top of the post.
+- Other images in the folder can be used with `![description](image.png)`.
 
-- [Unsplash](https://unsplash.com/) images
+### Adding a teaching handout
+
+Put the PDF in `static/handouts/egmo/`, then list it in `data/teaching.yaml`:
+
+```yaml
+  sessions:
+    - title: Session title
+      meta: 2026 · Topic
+      file: handouts/egmo/my-handout.pdf
+```
+
+To add another teaching section later (for example ETH courses), copy the whole EGMO block in that file.
+
+## Previewing on your computer
+
+Install Hugo (`brew install hugo` on a Mac), then run this in the repository folder:
+
+```
+hugo server
+```
+
+and open http://localhost:1313. The page reloads as you save files.
+
+## Publishing
+
+Commit and push to `main`. The workflow in `.github/workflows/publish.yaml` builds the site and deploys it, usually within a minute or two. The "Last updated" line in the footer shows the month of the latest deployment.

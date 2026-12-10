@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="wrap">
+<div class="post">
+  {{ with .Parent }}{{ if not .IsHome }}<a class="back" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ end }}
+  {{ if not .Date.IsZero }}<div class="eyebrow">{{ .Date.Format "2 January 2006" }}</div>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Resources.GetMatch "featured.*" }}
+  {{ $img := . }}
+  {{ if ne .MediaType.SubType "svg" }}{{ $img = .Resize "1440x q88" }}{{ end }}
+  <figure class="post-figure">
+    <img src="{{ $img.RelPermalink }}"{{ if ne .MediaType.SubType "svg" }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }} alt="{{ $.Params.featured_alt | default "" }}">
+  </figure>
+  {{ end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</div>
+</article>
+{{ end }}

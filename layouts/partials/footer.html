@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <div>Last updated {{ now.Format "January 2006" }}</div>
+    {{ with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+  </div>
+</footer>

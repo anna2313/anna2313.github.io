@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</section>
+
+{{ with site.Data.publications }}
+<section class="wrap pubs" id="publications">
+  <h2>Publications</h2>
+  {{ $me := site.Params.myNames }}
+  {{ $starred := false }}
+  {{ range . }}
+  <article class="pub">
+    <div class="pub-year">{{ .year }}</div>
+    <div class="pub-body">
+      {{ if .url }}<a class="pub-title" href="{{ .url }}">{{ .title }}</a>{{ else }}<div class="pub-title">{{ .title }}</div>{{ end }}
+      <div class="pub-authors">
+        {{- range $i, $a := .authors -}}
+          {{- if $i }}, {{ end -}}
+          {{- if strings.HasSuffix $a "*" }}{{ $starred = true }}{{ end -}}
+          {{- if in $me (strings.TrimSuffix "*" $a) }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+        {{- end -}}
+      </div>
+      <div class="pub-meta">
+        {{ with .venue }}<span>{{ . }}</span>{{ end }}
+        {{ with .note }}<span class="hand">{{ . }}</span>{{ end }}
+      </div>
+    </div>
+  </article>
+  {{ end }}
+  {{ if $starred }}<div class="pub-footnote">* shared first authorship</div>{{ end }}
+</section>
+{{ end }}
+
+{{ with .RegularPages.ByDate.Reverse }}
+<section class="wrap posts" id="posts">
+  <div class="heading-row">
+    <h2>Posts</h2>
+    {{ with $.Params.posts_note }}<span class="hand hand-md">{{ . }}</span>{{ end }}
+  </div>
+  {{ range . }}
+  <a class="post-card" href="{{ .RelPermalink }}">
+    <span class="eyebrow">{{ .Date.Format "2 January 2006" }}</span>
+    <span class="post-card-title">{{ .Title }}</span>
+    {{ with .Params.summary }}<span>{{ . }}</span>{{ end }}
+  </a>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}
