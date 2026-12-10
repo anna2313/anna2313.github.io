@@ -10,6 +10,6 @@ desk:
   - what Adam is really doing
 ---
 
-I study why machine learning works: how optimizers like <mark>Adam and natural gradient descent</mark> shape what a model learns, what can be identified from data, and how to evaluate models reliably.
+I study the theory of machine learning and statistics. I am interested in optimizers like <mark>Adam and natural gradient descent</mark>, in developing models for microbiology, and in how to evaluate performance, from medical treatments to machine learning models.
 
-I’m doing my PhD with Gunnar Rätsch at ETH Zürich and Bernhard Schölkopf at the Max Planck Institute for Intelligent Systems, in the CLS program. Before that I read Mathematics at Trinity College, Cambridge. I also love teaching, from linear algebra at ETH to sessions at EGMO.
+I’m doing my PhD with Gunnar Rätsch at ETH Zürich and Bernhard Schölkopf at the Max Planck Institute for Intelligent Systems, in the CLS program. Before that I was a Mathematics student at Trinity College, Cambridge. I also love teaching, from linear algebra at ETH to preparing highschool students to math olympiads like EGMO.
