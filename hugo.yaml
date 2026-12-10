@@ -10,8 +10,8 @@ params:
   # Shown in search results and link previews.
   description: >-
     Anna Győrffy-Kerekes is a PhD student in Computer Science at ETH Zürich and
-    the Max Planck Institute for Intelligent Systems, working on optimization
-    for deep learning and the foundations of machine learning.
+    the Max Planck Institute for Intelligent Systems, working on the theory of
+    machine learning and statistics.
   email: akerekes@ethz.ch
 
   # Your name as it appears on papers. Any author matching one of these

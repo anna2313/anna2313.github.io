@@ -10,6 +10,6 @@ desk:
   - what Adam is really doing
 ---
 
-I study the theory of machine learning and statistics. I am interested in optimizers like <mark>Adam and natural gradient descent</mark>, in developing models for microbiology, and in how to evaluate performance, from medical treatments to machine learning models.
+I study the theory of machine learning and statistics. I’m interested in <mark>optimization for deep learning</mark>, in developing models for microbiology, and in how to evaluate performance, from medical treatments to machine learning models.
 
-I’m doing my PhD with Gunnar Rätsch at ETH Zürich and Bernhard Schölkopf at the Max Planck Institute for Intelligent Systems, in the CLS program. Before that I was a Mathematics student at Trinity College, Cambridge. I also love teaching, from linear algebra at ETH to preparing highschool students to math olympiads like EGMO.
+I’m doing my PhD with Gunnar Rätsch at ETH Zürich and Bernhard Schölkopf at the Max Planck Institute for Intelligent Systems, in the CLS program. Before that I was a Mathematics student at Trinity College, Cambridge. I also love teaching, from linear algebra at ETH to preparing high-school students for math olympiads like EGMO.
